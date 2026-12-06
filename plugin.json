@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "str0yka",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Prepare, assess, and decompose product or system requirements before implementation."
 }
