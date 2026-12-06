@@ -26,3 +26,7 @@ npx skills add str0yka/skills --skill '*' --agent codex claude-code --copy --yes
 | Turn a rough request into `feature-brief.md` and confirm requirements before technical review. | `$str0yka:prepare` | `$prepare` | `/prepare` |
 | Assess the confirmed brief and write `technical-review.md` beside it. | `$str0yka:tech-research` | `$tech-research` | `/tech-research` |
 | Use the brief and review to write `tasks.md` with checks and dependencies. | `$str0yka:decompose` | `$decompose` | `/decompose` |
+
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md) to set up the Git hooks and run the Git tests.
