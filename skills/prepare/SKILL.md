@@ -1,11 +1,19 @@
 ---
 name: prepare
-description: Run the full requirements, technical approach, and task planning workflow in one session. Use when asked to coordinate all three stages and relay user decisions between independent agents.
+description: Prepare a change through requirements, technical review, and task planning in one session. Use when asked to coordinate all three stages and relay user decisions between independent agents.
 ---
 
 # Prepare a change in one session
 
-Coordinate the workflow from this session. Delegate each stage to its own agent. Collect the user's decisions here and advance until a decision or an external dependency requires a reply.
+Coordinate the workflow from this session. Delegate each stage to its own agent. Collect the user's decisions here and advance through the planning stages until a decision or an external dependency requires a reply.
+
+## Scope
+
+Treat the change named in a `prepare` request as the subject of planning. During preparation, keep the target files read-only. Write the preparation artifacts and any separately requested supporting artifacts.
+
+Apply each confirmation to the decision it answers. Confirmation of a brief authorizes technical review of that version. Approval of an approach or plan resolves that planning decision.
+
+Begin implementation as separate work only when the user explicitly asks for it. A request to prepare the change and then implement it authorizes both.
 
 ## Check the environment
 
@@ -26,4 +34,4 @@ Use the capabilities available in this session to start independent agents with 
 
 When input is needed, show the pending questions with their stage and links to the relevant files. Wait for the user's reply in this session, then resume the agent for that stage. Forward each decision with its question or criterion. For a brief confirmation, include the version the user saw. If the brief changed before confirmation, have the analyst present the current version for confirmation.
 
-On completion, link the artifacts produced and report the first tasks that can start, if any. Keep a paused workflow at its current stage and report the concrete input needed to continue.
+On completion, link the artifacts produced and report the first tasks that can start, if any. This closes the preparation run. Keep a paused workflow at its current stage and report the concrete input needed to continue.
