@@ -4,7 +4,7 @@ import { prefixCommitMessage } from './commit-policy.mjs';
 import { amendSourceKey, queryGit, readCommentPrefix } from './git-context.mjs';
 
 try {
-  const messagePath = process.argv[2];
+  const [messagePath, messageSource] = process.argv.slice(2);
   if (messagePath === undefined) {
     throw new Error('missing commit message file');
   }
@@ -12,7 +12,10 @@ try {
   if (queryGit(['config', '--get', amendSourceKey]) === null) {
     const message = readFileSync(messagePath, 'utf8');
     const branch = queryGit(['symbolic-ref', '--quiet', '--short', 'HEAD']);
-    const prepared = prefixCommitMessage(message, branch, { comment: readCommentPrefix() });
+    // A clean cherry-pick can also report the source as "message".
+    const replacePrefix = branch !== null && messageSource !== 'commit' &&
+      queryGit(['rev-parse', '--verify', '--quiet', 'CHERRY_PICK_HEAD']) === null;
+    const prepared = prefixCommitMessage(message, branch, { replacePrefix, comment: readCommentPrefix() });
     if (prepared !== message) {
       writeFileSync(messagePath, prepared, 'utf8');
     }

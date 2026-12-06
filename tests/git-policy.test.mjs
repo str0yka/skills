@@ -142,6 +142,9 @@ test('a normal commit uses the current branch and rejects an invalid message', (
   const message = 'docs: keep "quoted words" and C:\\Some path';
   repo.successful(repo.powershellGit(['-C', '', 'commit', '--allow-empty', '-m', message]));
   assert.equal(repo.subject(), `${current} ${message}`);
+  repo.rawGit('switch', '-c', 'issue/73-review');
+  repo.rawGit('commit', '--allow-empty', '-m', 'main 🍚 docs: copied title');
+  assert.equal(repo.subject(), 'issue/73-review 🍚 docs: copied title');
   const head = repo.head();
   repo.failed(repo.powershellGit(['commit', '--allow-empty', '-m', 'invalid text']), /type-empty/u);
   assert.equal(repo.head(), head);
@@ -156,6 +159,8 @@ test('amend without an edit, cherry-pick, and rebase preserve the original prefi
   repo.rawGit('switch', '-c', 'issue/13-current');
   repo.successful(repo.powershellGit(['commit', '--amend', '--no-edit']));
   assert.equal(repo.subject(), expected);
+  repo.rawGit('commit', '--amend', '--no-edit');
+  assert.equal(repo.subject(), expected);
   repo.rawGit('switch', '-c', 'issue/14-test', 'main');
   repo.successful(repo.powershellGit(['cherry-pick', originalBranch]));
   assert.equal(repo.subject(), expected);
@@ -166,6 +171,14 @@ test('amend without an edit, cherry-pick, and rebase preserve the original prefi
   repo.successful(repo.powershellGit(['rebase', 'main']));
   assert.equal(repo.subject(), expected);
   assert.notEqual(repo.head(), oldHead);
+
+  repo.rawGit('switch', '-c', 'issue/15-conflict', 'main');
+  repo.commitFile('topic.txt', 'different topic\n', 'docs: change topic');
+  repo.failed(repo.powershellGit(['cherry-pick', originalBranch]), /CONFLICT/u);
+  repo.write('topic.txt', 'resolution\n');
+  repo.rawGit('add', 'topic.txt');
+  repo.successful(repo.powershellGit(['cherry-pick', '--continue']));
+  assert.equal(repo.subject(), expected);
 });
 
 test('amend restores a removed or replaced prefix with one rewrite per call', (context) => {

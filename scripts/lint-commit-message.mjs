@@ -39,7 +39,7 @@ try {
     if (branch === null) {
       throw new Error('the source commit has no branch prefix');
     }
-    corrected = prefixCommitMessage(message, branch, { restoreOrigin: true, comment });
+    corrected = prefixCommitMessage(message, branch, { replacePrefix: true, comment });
   }
 
   const report = await lintMessage(

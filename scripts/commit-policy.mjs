@@ -6,11 +6,11 @@ export const breakingHeaderPattern = /^\S+ 🍚 (\w+)(?:\(([^)\r\n]+)\))?!: (.+)
 
 export const readBranchPrefix = (header) => prefixPattern.exec(header)?.[1] ?? null;
 
-export const prefixCommitMessage = (message, branch, { restoreOrigin = false, comment = '#' } = {}) => {
+export const prefixCommitMessage = (message, branch, { replacePrefix = false, comment = '#' } = {}) => {
   const header = [...message.matchAll(/[^\r\n]+/gu)]
     .find(([line]) => line.trim().length > 0 && !line.startsWith(comment));
   const prefix = prefixPattern.exec(header?.[0] ?? '');
-  if (prefix !== null && (!restoreOrigin || prefix[1] === branch)) {
+  if (prefix !== null && (!replacePrefix || prefix[1] === branch)) {
     return message;
   }
   if (!branchPattern.test(branch ?? '')) {

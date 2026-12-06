@@ -13,6 +13,8 @@ npm.cmd ci
 
 `npm.cmd ci` installs the Husky hooks for this checkout. Run `.\scripts\use-git-wrapper.ps1` in each PowerShell session where you amend commits or continue a conflicted reword. The script defines `git` for the current session and applies the policy to the checkout that supplied the script.
 
+Read `$LASTEXITCODE` immediately after a wrapped `git` command for its exit code. In Windows PowerShell 5.1, `$?` can remain `$true` when the wrapped command fails.
+
 Use your regular Git commands after setup. Run `git commit --amend -m "docs: update the workflow"` to replace a heading. To edit a heading during an interactive rebase, choose `reword` in the sequence editor. If a conflict interrupts a reword, resolve it, stage the files, and run `git rebase --continue`. Git opens your configured editor. The hook restores the source branch and 🍚 and checks the updated message.
 
 ## Run the Git integration tests
