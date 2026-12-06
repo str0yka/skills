@@ -1,11 +1,11 @@
 ---
-name: decompose
+name: prepare-tasks
 description: Turn a confirmed feature brief and its technical review into a tasks.md plan. Use to break ready work into verifiable tasks, establish execution dependencies, and record blockers outside the ready scope.
 ---
 
-# Decompose a feature
+# Prepare implementation tasks
 
-Plan the remaining work using `feature-brief.md` and `technical-review.md`. Treat both inputs as read-only. Work in the user's language. Produce the plan without implementing it or publishing work items to a tracker.
+Plan the remaining work using the supplied brief and review, or locate `requirements-brief.md` and `technical-approach.md` for the change. Treat both inputs as read-only. Work in the user's language. Produce the plan without implementing it or publishing work items to a tracker.
 
 ## 1. Establish the ready scope
 
