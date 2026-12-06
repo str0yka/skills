@@ -25,12 +25,12 @@ codex plugin marketplace add str0yka/skills
 codex plugin add str0yka@str0yka
 ```
 
-## Install in a project for Codex and Claude Code
+## Install with the Skills CLI
 
-Run this command from the project root. It copies the skills into `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. Open a new session in that project and use the matching command below.
+Run this command from your project root and select the skills and agents when prompted.
 
 ```sh
-npx skills add str0yka/skills --skill '*' --agent codex claude-code --copy --yes
+npx skills add str0yka/skills
 ```
 
 ## Commands
