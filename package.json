@@ -1,0 +1,17 @@
+{
+  "name": "str0yka-skills",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare": "node scripts/install-hooks.mjs",
+    "test:git": "node --test tests/git-policy.test.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/lint": "21.2.4",
+    "@commitlint/load": "21.2.4",
+    "husky": "9.1.7"
+  }
+}
