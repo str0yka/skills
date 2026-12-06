@@ -23,9 +23,9 @@ npx skills add str0yka/skills --skill '*' --agent codex claude-code --copy --yes
 
 | What the skill does | Codex plugin | Codex project | Claude Code project |
 | --- | --- | --- | --- |
-| Turn a rough request into `feature-brief.md` and confirm requirements before technical review. | `$str0yka:prepare` | `$prepare` | `/prepare` |
-| Assess the confirmed brief and write `technical-review.md` beside it. | `$str0yka:tech-research` | `$tech-research` | `/tech-research` |
-| Use the brief and review to write `tasks.md` with checks and dependencies. | `$str0yka:decompose` | `$decompose` | `/decompose` |
+| Turn a rough request into `requirements-brief.md` and confirm requirements before technical review. | `$str0yka:prepare-requirements` | `$prepare-requirements` | `/prepare-requirements` |
+| Assess the confirmed brief and write `technical-approach.md` beside it. | `$str0yka:prepare-approach` | `$prepare-approach` | `/prepare-approach` |
+| Use the brief and approach to write `tasks.md` with checks and dependencies. | `$str0yka:prepare-tasks` | `$prepare-tasks` | `/prepare-tasks` |
 
 ## Contributing
 

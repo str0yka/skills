@@ -1,5 +1,5 @@
 interface:
-  display_name: "Technical Review"
+  display_name: "Prepare Approach"
   short_description: "Assess a feature brief against the existing codebase"
 policy:
   allow_implicit_invocation: false

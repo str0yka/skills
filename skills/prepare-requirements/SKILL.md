@@ -1,5 +1,5 @@
 ---
-name: prepare
+name: prepare-requirements
 description: Interview the stakeholder to turn a rough product or system change into a confirmed requirements brief for technical review. Use for vague requests, missing behavior, and revisions to an existing brief.
 ---
 
@@ -25,7 +25,7 @@ Example. The user asks for an on-screen confirmation after resending an invitati
 
 ## Maintain one brief
 
-Update the brief after each substantive round. Reuse the specified file or the existing brief for this change. For a new brief, use the project's requirements location or `feature-brief.md` in the working directory. If that path belongs to another change, use a distinct name.
+Update the brief after each substantive round. Reuse the specified file or the existing brief for this change. For a new brief, use `requirements-brief.md` in the project's requirements location or in the working directory. If that path belongs to another change, use a distinct name.
 
 Keep the brief as short as the task allows. Put the status and next step at the top. Use the applicable sections.
 

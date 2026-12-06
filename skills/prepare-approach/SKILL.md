@@ -1,6 +1,6 @@
 ---
-name: tech-research
-description: Assess the feasibility of a product or system brief against an existing codebase. Trace the relevant behavior, identify dependencies and blockers, and record a recommended technical approach in technical-review.md.
+name: prepare-approach
+description: Assess the feasibility of a product or system brief against an existing codebase. Trace the relevant behavior, identify dependencies and blockers, and record a recommended technical approach in technical-approach.md.
 ---
 
 # Technical review of a feature brief
@@ -9,8 +9,8 @@ Turn the brief into an engineering recommendation that can support decomposition
 
 ## 1. Establish what can be reviewed
 
-- Read the brief, including its status, criterion IDs, confirmed behavior, open product decisions, and questions for engineering. If it is a draft, start with confirmed scenarios that can be investigated independently. Record which decisions prevent you from reviewing the rest.
-- Use `technical-review.md` alongside the brief. If a review already exists for this brief, update it. Keep the link to the source brief and its version or state if known. If the sibling file belongs to another brief, ask for a separate location before overwriting it.
+- Read the supplied brief or locate `requirements-brief.md` for the change. Check its status, criterion IDs, confirmed behavior, open product decisions, and questions for engineering. If it is a draft, start with confirmed scenarios that can be investigated independently. Record which decisions prevent you from reviewing the rest.
+- Use `technical-approach.md` alongside the brief. If a review already exists for this brief, update it. Keep the link to the source brief and its version or state if known. If the sibling file belongs to another brief, ask for a separate location before overwriting it.
 
 ## 2. Verify the current system
 
