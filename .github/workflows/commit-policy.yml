@@ -1,0 +1,42 @@
+name: Pull request Git policy
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-history:
+    name: PR commit history
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the merge commit and its history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - run: npm ci --ignore-scripts
+      - run: node scripts/lint-commits.mjs
+
+  pr-metadata:
+    name: PR metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - run: npm ci --ignore-scripts
+      - run: node scripts/check-pull-request.mjs
