@@ -1,0 +1,5 @@
+interface:
+  display_name: "Requirements Analyst"
+  short_description: "Clarify and confirm requirements for technical review"
+policy:
+  allow_implicit_invocation: false

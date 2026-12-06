@@ -1,0 +1,5 @@
+interface:
+  display_name: "Decompose a Feature"
+  short_description: "Plan verifiable tasks from a brief and technical review"
+policy:
+  allow_implicit_invocation: false

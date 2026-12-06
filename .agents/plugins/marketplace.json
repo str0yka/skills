@@ -1,0 +1,20 @@
+{
+  "name": "str0yka",
+  "interface": {
+    "displayName": "str0yka"
+  },
+  "plugins": [
+    {
+      "name": "str0yka",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

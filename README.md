@@ -1,0 +1,28 @@
+# str0yka
+
+Three Agent Skills for defining requirements, assessing feasibility, and planning implementation.
+
+## Install as a Codex plugin
+
+Run these commands, then open a new Codex chat and use a command from the **Codex plugin** column.
+
+```sh
+codex plugin marketplace add str0yka/skills
+codex plugin add str0yka@str0yka
+```
+
+## Install in a project for Codex and Claude Code
+
+Run this command from the project root. It copies the skills into `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. Open a new session in that project and use the matching command below.
+
+```sh
+npx skills add str0yka/skills --skill '*' --agent codex claude-code --copy --yes
+```
+
+## Commands
+
+| What the skill does | Codex plugin | Codex project | Claude Code project |
+| --- | --- | --- | --- |
+| Turn a rough request into `feature-brief.md` and confirm requirements before technical review. | `$str0yka:prepare` | `$prepare` | `/prepare` |
+| Assess the confirmed brief and write `technical-review.md` beside it. | `$str0yka:tech-research` | `$tech-research` | `/tech-research` |
+| Use the brief and review to write `tasks.md` with checks and dependencies. | `$str0yka:decompose` | `$decompose` | `/decompose` |

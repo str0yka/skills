@@ -1,0 +1,5 @@
+interface:
+  display_name: "Technical Review"
+  short_description: "Assess a feature brief against the existing codebase"
+policy:
+  allow_implicit_invocation: false
