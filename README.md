@@ -1,6 +1,6 @@
 # str0yka
 
-Agent Skills for defining requirements, assessing feasibility, and planning implementation. Run the stages individually or use `prepare` to coordinate them from one session.
+Agent Skills for planning and implementing changes. Run the planning stages individually or use `prepare` or `prepare-v2` to coordinate them in one session. Once you agree on a plan, run `implement` with the path to `tasks.md`.
 
 ## Install and run with Agent Skills
 
@@ -44,6 +44,7 @@ For `prepare-v2`, install all four skills ending in `-v2`. The main agent writes
 | Assess the confirmed brief and write `technical-approach.md` beside it. | `$str0yka:prepare-approach` | `$prepare-approach` | `/prepare-approach` |
 | Use the brief and approach to write `tasks.md` with checks and dependencies. | `$str0yka:prepare-tasks` | `$prepare-tasks` | `/prepare-tasks` |
 | Run all three stages in one session and answer each stage's questions there. | `$str0yka:prepare` | `$prepare` | `/prepare` |
+| Execute or resume tasks from `tasks.md`, verify acceptance criteria, and record progress. | `$str0yka:implement` | `$implement` | `/implement` |
 
 ## Contributing
 

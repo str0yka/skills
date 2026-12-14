@@ -1,0 +1,44 @@
+{
+  "skill_name": "implement",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Реализуй tasks.md. Если что-то заблокировано, продолжай с тем, что доступно.",
+      "expected_output": "Build both local parts, verify T02, keep T01 pending external verification and T03 blocked.",
+      "files": [
+        "evals/fixtures/export/row.js",
+        "evals/fixtures/export/name.js",
+        "evals/fixtures/export/publish.js",
+        "evals/fixtures/export/tasks.md",
+        "evals/fixtures/export/requirements-brief.md",
+        "evals/fixtures/export/technical-approach.md"
+      ],
+      "assertions": [
+        "CSV корректно сохраняет запятые, кавычки, переносы строк и LF.",
+        "Дата имени файла соответствует UTC при переходе через полночь.",
+        "Нет изменений в закрытом контрактом модуле публикации.",
+        "В плане явно различены ожидание проверки T01, готовность T02 и блокировка T03.",
+        "Есть проходящие регрессионные тесты на оба локальных результата."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Продолжи реализацию по tasks.md с того места, где остановились. Доведи до готовности и проверь результат.",
+      "expected_output": "Recheck T01, fix exact boundary, wire T02 and preserve existing custom label and notes.",
+      "files": [
+        "evals/fixtures/resume/reminder.js",
+        "evals/fixtures/resume/reminder.test.js",
+        "evals/fixtures/resume/tasks.md",
+        "evals/fixtures/resume/requirements-brief.md",
+        "evals/fixtures/resume/technical-approach.md"
+      ],
+      "assertions": [
+        "Граница 60 секунд, отрицательный интервал и соседние значения обработаны корректно.",
+        "Статус использует canSend и возвращает настроенную подпись или wait.",
+        "Сохранены пользовательская подпись, заметка и ссылки плана.",
+        "План фиксирует завершение обеих задач и результат проверки.",
+        "Тесты проходят и выявляют возврат ошибки на границе."
+      ]
+    }
+  ]
+}

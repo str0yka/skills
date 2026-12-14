@@ -1,0 +1,6 @@
+interface:
+  display_name: "str0yka:implement"
+  short_description: "Реализовать задачи из tasks.md и проверить результат"
+  default_prompt: "Реализуй все готовые задачи из tasks.md и проверь результат по критериям приёмки."
+policy:
+  allow_implicit_invocation: false
