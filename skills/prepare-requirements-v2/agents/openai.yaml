@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prepare Requirements v2"
+  short_description: "Ground in code and clarify requirements into a confirmed brief"
+policy:
+  allow_implicit_invocation: false

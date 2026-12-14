@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prepare v2"
+  short_description: "Prepare requirements, technical approach, critic check, and tasks in one loop"
