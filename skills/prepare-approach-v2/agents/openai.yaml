@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prepare Approach v2"
+  short_description: "Verify brief against code with a fresh-context critic pass"
+policy:
+  allow_implicit_invocation: false

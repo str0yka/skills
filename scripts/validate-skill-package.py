@@ -10,7 +10,8 @@ from semver import Version
 
 
 PACKAGE_NAME = "str0yka"
-SKILL_NAMES = ["prepare", "prepare-approach", "prepare-requirements", "prepare-tasks"]
+BASE_SKILLS = ["prepare", "prepare-approach", "prepare-requirements", "prepare-tasks"]
+SKILL_NAMES = sorted(BASE_SKILLS + [f"{name}-v2" for name in BASE_SKILLS])
 PLUGIN_SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 
 # See https://developers.openai.com/plugins/build/plugins#marketplace-metadata

@@ -35,8 +35,11 @@ npx skills add str0yka/skills
 
 ## Commands
 
+For `prepare-v2`, install all four skills ending in `-v2`. The main agent writes all three documents and asks you to confirm the requirements before technical review. If subagents are available, a second agent reviews the brief and technical approach with a fresh context. Otherwise, the main agent performs the review.
+
 | What the skill does | Codex plugin | Codex project | Claude Code project |
 | --- | --- | --- | --- |
+| Plan a change in one session with one agent responsible for all three documents. | `$str0yka:prepare-v2` | `$prepare-v2` | `/prepare-v2` |
 | Turn a rough request into `requirements-brief.md` and confirm requirements before technical review. | `$str0yka:prepare-requirements` | `$prepare-requirements` | `/prepare-requirements` |
 | Assess the confirmed brief and write `technical-approach.md` beside it. | `$str0yka:prepare-approach` | `$prepare-approach` | `/prepare-approach` |
 | Use the brief and approach to write `tasks.md` with checks and dependencies. | `$str0yka:prepare-tasks` | `$prepare-tasks` | `/prepare-tasks` |

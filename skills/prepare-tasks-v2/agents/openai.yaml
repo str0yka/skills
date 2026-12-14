@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prepare Tasks v2"
+  short_description: "Break verified brief and approach into dependency-checked tasks"
+policy:
+  allow_implicit_invocation: false
